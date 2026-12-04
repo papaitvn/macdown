@@ -1,0 +1,25 @@
+[package]
+name = "macdown"
+version = "0.1.0"
+edition = "2024"
+description = "A fast, lightweight Markdown reader for macOS"
+license = "MIT"
+repository = "https://github.com/papaitvn/macdown"
+
+[dependencies]
+muda = "0.22.1"
+notify = "9.0.0"
+percent-encoding = "2.3.2"
+pulldown-cmark = "0.13.6"
+rfd = "0.18.0"
+serde_json = "1.0.154"
+syntect = { version = "5.3.0", default-features = false, features = ["default-fancy"] }
+tao = "0.38.0"
+wry = "0.58.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
